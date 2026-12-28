@@ -1,4 +1,6 @@
 # AuroraLabs
+<img width="1919" height="930" alt="image" src="https://github.com/user-attachments/assets/dd648fdf-ad1c-4b9a-9025-dba3df017ed9" />
+<img width="1920" height="933" alt="image" src="https://github.com/user-attachments/assets/f571def3-8a5c-40c1-b9ee-a890f31ba5ba" />
 
 A banking wallet application with a built-in customer care assistant. Customers can hold a naira balance, send money to other AuroraLabs accounts, review their history, and chat with an assistant that knows their account.
 
