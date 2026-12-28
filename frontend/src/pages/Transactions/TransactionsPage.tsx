@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiGetTransactions } from '@/lib/api';
-import SFBText from '@/components/SFBText';
+import AuroraText from '@/components/AuroraText';
 import TransactionFilters from './TransactionFilters';
 import TransactionTable from './TransactionTable';
 
@@ -36,7 +36,7 @@ export default function TransactionsPage() {
 
   return (
     <main>
-      <SFBText size="h2" text="Transactions" fontFamily="display" className="mb-6" />
+      <AuroraText size="h2" text="Transactions" fontFamily="display" className="mb-6" />
       <TransactionFilters
         activeTab={activeTab}
         onTabChange={(tab) => { setActiveTab(tab); setPage(1); }}

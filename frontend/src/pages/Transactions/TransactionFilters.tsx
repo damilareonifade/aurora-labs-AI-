@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Search, Calendar, FileOutput } from 'lucide-react';
-import SFBButton from '@/components/SFBButton';
+import AuroraButton from '@/components/AuroraButton';
 import { cn } from '@/lib/utils';
 
 interface TransactionFiltersProps {
@@ -82,7 +82,7 @@ export default function TransactionFilters({
               className="input-base pl-9 pr-4 h-10 text-sm"
             />
           </div>
-          <SFBButton
+          <AuroraButton
             label="Search"
             variant="accent"
             size="md"
@@ -155,7 +155,7 @@ export default function TransactionFilters({
 
         {/* Export */}
         <div className="ml-auto">
-          <SFBButton
+          <AuroraButton
             label="Export Report"
             variant="primary"
             icon={<FileOutput size={16} />}

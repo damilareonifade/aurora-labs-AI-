@@ -1,32 +1,29 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UserEntity } from './users/entities/user.entity';
-import { WalletEntity } from './wallet/entities/wallet.entity';
-import { TransactionEntity } from './transactions/entities/transaction.entity';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { WalletModule } from './wallet/wallet.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { WebhookModule } from './webhook/webhook.module';
 
+import { SavingsModule } from './savings/savings.module';
+import { LoansModule } from './loans/loans.module';
+import { databaseOptions } from './database';
+import { KnowledgeModule } from './knowledge/knowledge.module';
+import { AssistantModule } from './assistant/assistant.module';
+
 @Module({
   imports: [
-    TypeOrmModule.forRoot({
-      type: 'mysql',
-      host: process.env.DB_HOST ?? 'localhost',
-      port: parseInt(process.env.DB_PORT ?? '3306'),
-      username: process.env.DB_USER ?? 'root',
-      password: process.env.DB_PASS ?? '',
-      database: process.env.DB_NAME ?? 'banking_db',
-      entities: [UserEntity, WalletEntity, TransactionEntity],
-      synchronize: true,
-      logging: false,
-    }),
+    TypeOrmModule.forRoot(databaseOptions()),
     UsersModule,
     AuthModule,
     WalletModule,
+    SavingsModule,
+    LoansModule,
     TransactionsModule,
     WebhookModule,
+    AssistantModule,
+    KnowledgeModule,
   ],
 })
 export class AppModule {}

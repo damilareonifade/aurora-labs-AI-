@@ -1,10 +1,10 @@
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api';
+export const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function getToken(): string | null {
+export function getToken(): string | null {
   try {
-    const raw = localStorage.getItem('sfb-auth');
+    const raw = localStorage.getItem('auroralabs-auth');
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return parsed?.state?.token ?? null;
@@ -13,12 +13,12 @@ function getToken(): string | null {
   }
 }
 
-function handleUnauthorized() {
-  localStorage.removeItem('sfb-auth');
+export function handleUnauthorized() {
+  localStorage.removeItem('auroralabs-auth');
   globalThis.location.href = '/login';
 }
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -195,6 +195,8 @@ interface TransactionRaw {
 function deriveService(txn: TransactionRaw): string {
   const desc = txn.description?.toLowerCase() ?? '';
   if (desc === 'deposit') return 'Deposit';
+  if (desc.startsWith('savings')) return 'Savings';
+  if (desc.startsWith('loan')) return 'Loan';
   if (txn.type === 'credit') return 'In-app inflow';
   return 'Transfer';
 }

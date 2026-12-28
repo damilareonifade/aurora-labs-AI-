@@ -1,17 +1,21 @@
 'use client';
 
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, Wallet, History, Menu, X } from 'lucide-react';
+import { LayoutDashboard, ArrowLeftRight, Wallet, History, MessageSquareWarning, PiggyBank, HandCoins, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import DashboardHeader from './DashboardHeader';
+import ChatWidget from '@/components/chat/ChatWidget';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/wallets', label: 'Wallets', icon: Wallet },
   { to: '/transfer', label: 'Transfer', icon: ArrowLeftRight },
+  { to: '/savings', label: 'Savings', icon: PiggyBank },
+  { to: '/loans', label: 'Loans', icon: HandCoins },
   { to: '/transactions', label: 'Transactions', icon: History },
+  { to: '/complaints', label: 'Complaints', icon: MessageSquareWarning },
 ];
 
 interface DashboardLayoutProps {
@@ -29,10 +33,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       {/* Logo */}
       <div className="flex items-center gap-2 px-3 py-2 mb-4">
         <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center">
-          <span className="text-white text-xs font-bold font-display">SF</span>
+          <span className="text-white text-xs font-bold font-display">AL</span>
         </div>
         <span className="font-bold text-lg text-[color:var(--color-text)] font-display tracking-tight">
-          SFBTest
+          AuroraLabs
         </span>
       </div>
 
@@ -64,9 +68,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <div className="flex lg:hidden items-center justify-between px-4 py-3 bg-[color:var(--color-card)] border-b border-[color:var(--color-border)]">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
-            <span className="text-white text-xs font-bold font-display">SF</span>
+            <span className="text-white text-xs font-bold font-display">AL</span>
           </div>
-          <span className="font-bold text-base text-[color:var(--color-text)] font-display">SFBTest</span>
+          <span className="font-bold text-base text-[color:var(--color-text)] font-display">AuroraLabs</span>
         </div>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -121,6 +125,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </main>
         </div>
       </div>
+
+      <ChatWidget />
     </div>
   );
 }

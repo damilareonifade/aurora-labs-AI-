@@ -26,7 +26,7 @@ export default function LoginPage() {
 
       {/* Footer links */}
       <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-4 text-xs text-white/50">
-        <span>© Source MicroFinance Bank</span>
+        <span>© AuroraLabs</span>
         <span>•</span>
         <a href="#" className="hover:text-white/80 transition-colors">Contact Us ↗</a>
         <span>•</span>

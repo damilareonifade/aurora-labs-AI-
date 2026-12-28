@@ -5,7 +5,7 @@ import { Eye, EyeOff, Copy, ChevronUp, ChevronDown, Plus } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { apiGetWallet } from '@/lib/api';
 import { Skeleton } from '@/components/ui/Skeleton';
-import SFBText from '@/components/SFBText';
+import AuroraText from '@/components/AuroraText';
 import { motion } from 'framer-motion';
 
 export default function AccountOverview() {
@@ -43,7 +43,7 @@ export default function AccountOverview() {
   return (
     <section className="mb-8">
       <div className="flex items-center gap-2 mb-4">
-        <SFBText size="h3" text="Account Overview" fontFamily="display" />
+        <AuroraText size="h3" text="Account Overview" fontFamily="display" />
         <button
           onClick={() => setVisible(!visible)}
           className="p-1 rounded-full border-2 border-[color:var(--color-text)] hover:opacity-70 transition-opacity"
@@ -64,10 +64,10 @@ export default function AccountOverview() {
           transition={{ delay: 0.05 }}
           className="bg-primary rounded-2xl p-5 flex flex-col justify-between min-h-[9rem]"
         >
-          <SFBText size="small" text="Total Available balance" color="white" className="opacity-80" />
+          <AuroraText size="small" text="Total Available balance" color="white" className="opacity-80" />
           <div>
             {visible ? (
-              <SFBText
+              <AuroraText
                 size="h2"
                 text={`₦${wallet?.balanceFormatted ?? '0.00'}`}
                 color="white"
@@ -99,7 +99,7 @@ export default function AccountOverview() {
                 <div className="flex-1 bg-white" />
                 <div className="flex-1 bg-[#008751]" />
               </div>
-              <SFBText size="small" text="Default Wallet" color="muted" />
+              <AuroraText size="small" text="Default Wallet" color="muted" />
             </div>
             <div className="flex flex-col gap-0.5">
               <button className="p-0.5 hover:opacity-60 transition-opacity">
@@ -113,7 +113,7 @@ export default function AccountOverview() {
 
           <div>
             {visible ? (
-              <SFBText
+              <AuroraText
                 size="h3"
                 text={`₦${wallet?.balanceFormatted ?? '0.00'}`}
                 fontFamily="display"
@@ -143,7 +143,7 @@ export default function AccountOverview() {
           <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
             <Plus size={20} className="text-white" />
           </div>
-          <SFBText size="label" text="New Wallet" fontFamily="display" />
+          <AuroraText size="label" text="New Wallet" fontFamily="display" />
         </motion.div>
 
         {/* Virtual Bank Account Card */}
@@ -154,7 +154,7 @@ export default function AccountOverview() {
           className="bg-accent-100 dark:bg-accent-700/20 rounded-2xl p-5 flex flex-col justify-between min-h-[9rem] relative"
         >
           <div className="flex items-center justify-between">
-            <SFBText size="small" text="Virtual Bank Account" color="muted" />
+            <AuroraText size="small" text="Virtual Bank Account" color="muted" />
             <div className="flex flex-col gap-0.5">
               <button className="p-0.5 hover:opacity-60 transition-opacity">
                 <ChevronUp size={14} className="text-[color:var(--color-text-muted)]" />
@@ -165,9 +165,9 @@ export default function AccountOverview() {
             </div>
           </div>
           <div>
-            <SFBText size="small" text="SourceMFB" color="muted" />
+            <AuroraText size="small" text="AuroraLabs" color="muted" />
             <div className="flex items-center gap-2 mt-1">
-              <SFBText
+              <AuroraText
                 size="h4"
                 text={wallet?.accountNumber ?? '—'}
                 fontFamily="display"

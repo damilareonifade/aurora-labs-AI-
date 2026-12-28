@@ -4,10 +4,10 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiTransfer, apiGetWallet, apiLookupRecipient, mockNigerianBanks } from '@/lib/api';
 import type { RecipientInfo, TransferResult } from '@/lib/api';
-import SFBText from '@/components/SFBText';
-import SFBButton from '@/components/SFBButton';
-import SFBInput from '@/components/SFBInput';
-import SFBSelect from '@/components/SFBSelect';
+import AuroraText from '@/components/AuroraText';
+import AuroraButton from '@/components/AuroraButton';
+import AuroraInput from '@/components/AuroraInput';
+import AuroraSelect from '@/components/AuroraSelect';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Check, AlertCircle, X, AlertTriangle, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -88,7 +88,7 @@ function ConfirmModal({ amount, recipient, remark, onConfirm, onCancel, isPendin
   return (
     <Modal onClose={onCancel}>
       <div className="flex items-center justify-between mb-5">
-        <SFBText size="h3" text="Confirm Transfer" fontFamily="display" />
+        <AuroraText size="h3" text="Confirm Transfer" fontFamily="display" />
         <button onClick={onCancel} className="p-1 rounded-full hover:opacity-60 transition-opacity">
           <X size={18} />
         </button>
@@ -96,27 +96,27 @@ function ConfirmModal({ amount, recipient, remark, onConfirm, onCancel, isPendin
 
       <div className="space-y-3 mb-6">
         <div className="flex justify-between items-center py-2.5 border-b border-[color:var(--color-border)]">
-          <SFBText size="small" text="Amount" color="muted" />
-          <SFBText size="h4" text={`₦${parseFloat(amount).toLocaleString('en-NG', { minimumFractionDigits: 2 })}`} fontFamily="display" className="font-bold text-primary" />
+          <AuroraText size="small" text="Amount" color="muted" />
+          <AuroraText size="h4" text={`₦${parseFloat(amount).toLocaleString('en-NG', { minimumFractionDigits: 2 })}`} fontFamily="display" className="font-bold text-primary" />
         </div>
         <div className="flex justify-between items-center py-2.5 border-b border-[color:var(--color-border)]">
-          <SFBText size="small" text="Recipient" color="muted" />
+          <AuroraText size="small" text="Recipient" color="muted" />
           <div className="text-right">
-            <SFBText size="small" text={recipient.accountNumber} fontFamily="display" className="font-semibold" />
-            <SFBText size="small" text={recipient.email} color="muted" />
+            <AuroraText size="small" text={recipient.accountNumber} fontFamily="display" className="font-semibold" />
+            <AuroraText size="small" text={recipient.email} color="muted" />
           </div>
         </div>
         {remark && (
           <div className="flex justify-between items-center py-2.5 border-b border-[color:var(--color-border)]">
-            <SFBText size="small" text="Remark" color="muted" />
-            <SFBText size="small" text={remark} />
+            <AuroraText size="small" text="Remark" color="muted" />
+            <AuroraText size="small" text={remark} />
           </div>
         )}
       </div>
 
       <div className="flex gap-3">
-        <SFBButton label="Cancel" variant="outline" size="md" fullWidth onClick={onCancel} />
-        <SFBButton
+        <AuroraButton label="Cancel" variant="outline" size="md" fullWidth onClick={onCancel} />
+        <AuroraButton
           label={isPending ? 'Sending…' : 'Send Money'}
           variant="primary"
           size="md"
@@ -150,8 +150,8 @@ function SuccessModal({ result, onClose }: SuccessModalProps) {
         </motion.div>
 
         <div>
-          <SFBText size="h3" text="Transfer Successful!" fontFamily="display" className="mb-1" />
-          <SFBText
+          <AuroraText size="h3" text="Transfer Successful!" fontFamily="display" className="mb-1" />
+          <AuroraText
             size="small"
             text={`₦${(result.amount / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 })} sent to ${result.recipient.email}`}
             color="muted"
@@ -160,16 +160,16 @@ function SuccessModal({ result, onClose }: SuccessModalProps) {
 
         <div className="w-full rounded-xl bg-[color:var(--color-input-bg)] p-3 text-left space-y-1.5">
           <div className="flex justify-between">
-            <SFBText size="small" text="Reference" color="muted" />
-            <SFBText size="small" text={result.reference} className="font-mono text-xs" />
+            <AuroraText size="small" text="Reference" color="muted" />
+            <AuroraText size="small" text={result.reference} className="font-mono text-xs" />
           </div>
           <div className="flex justify-between">
-            <SFBText size="small" text="Account" color="muted" />
-            <SFBText size="small" text={result.recipient.accountNumber} fontFamily="display" />
+            <AuroraText size="small" text="Account" color="muted" />
+            <AuroraText size="small" text={result.recipient.accountNumber} fontFamily="display" />
           </div>
         </div>
 
-        <SFBButton label="Done" variant="primary" size="md" fullWidth onClick={onClose} />
+        <AuroraButton label="Done" variant="primary" size="md" fullWidth onClick={onClose} />
       </div>
     </Modal>
   );
@@ -307,7 +307,7 @@ export default function TransferForm() {
     <>
       <div className="card rounded-2xl p-6 flex-1">
         <div className="flex items-center justify-between mb-6">
-          <SFBText size="h3" text="Single transfer" fontFamily="display" />
+          <AuroraText size="h3" text="Single transfer" fontFamily="display" />
           <button className="text-sm font-medium text-accent-600 hover:text-accent-700 transition-colors underline underline-offset-2">
             Beneficiary
           </button>
@@ -316,7 +316,7 @@ export default function TransferForm() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Payment Type */}
           <div>
-            <SFBText size="label" text="Payment Type" className="mb-2 block" />
+            <AuroraText size="label" text="Payment Type" className="mb-2 block" />
             <div className="flex rounded-xl border border-[color:var(--color-border)] overflow-hidden bg-[color:var(--color-input-bg)] p-0.5 gap-0.5">
               {(['one-time', 'recurring'] as PaymentType[]).map((type) => (
                 <button
@@ -339,7 +339,7 @@ export default function TransferForm() {
 
           {/* Source Wallet */}
           <div>
-            <SFBText size="label" text="Source Wallet" className="mb-2 block" />
+            <AuroraText size="label" text="Source Wallet" className="mb-2 block" />
             {walletLoading ? (
               <Skeleton className="h-10 rounded-xl" />
             ) : (
@@ -360,7 +360,7 @@ export default function TransferForm() {
           </div>
 
           {/* Amount */}
-          <SFBInput
+          <AuroraInput
             label="Amount"
             type="number"
             min="0"
@@ -373,7 +373,7 @@ export default function TransferForm() {
           />
 
           {/* Bank */}
-          <SFBSelect
+          <AuroraSelect
             label="Bank"
             options={bankOptions}
             value={form.bank}
@@ -384,7 +384,7 @@ export default function TransferForm() {
 
           {/* Account Number + live lookup */}
           <div>
-            <SFBInput
+            <AuroraInput
               label="Account number"
               type="text"
               inputMode="numeric"
@@ -433,7 +433,7 @@ export default function TransferForm() {
           </div>
 
           {/* Remark */}
-          <SFBInput
+          <AuroraInput
             label="Remark"
             placeholder="Enter remark"
             value={form.remark}
@@ -474,7 +474,7 @@ export default function TransferForm() {
             )}
           </AnimatePresence>
 
-          <SFBButton
+          <AuroraButton
             label="Send Transfer"
             type="submit"
             variant="primary"

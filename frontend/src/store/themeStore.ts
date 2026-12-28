@@ -23,13 +23,13 @@ export const useThemeStore = create<ThemeStore>()(
         document.documentElement.classList.toggle('dark', theme === 'dark');
       },
     }),
-    { name: 'sfb-theme' }
+    { name: 'auroralabs-theme' }
   )
 );
 
 // Apply persisted theme on load
 if (typeof window !== 'undefined') {
-  const stored = localStorage.getItem('sfb-theme');
+  const stored = localStorage.getItem('auroralabs-theme');
   if (stored) {
     try {
       const parsed = JSON.parse(stored) as { state?: { theme?: string } };

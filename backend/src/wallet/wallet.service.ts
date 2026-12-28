@@ -268,6 +268,8 @@ export class WalletService {
         done = true;
       } catch (err) {
         await queryRunner.rollbackTransaction();
+        // Two opposite transfers can lock each other's wallets; Postgres aborts one. Retry it.
+        if ((err as { driverError?: { code?: string } }).driverError?.code === '40P01') continue;
         throw err;
       } finally {
         await queryRunner.release();

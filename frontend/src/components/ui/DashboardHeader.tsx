@@ -13,7 +13,7 @@ export default function DashboardHeader() {
 
   const initials = user?.email
     ? user.email.slice(0, 2).toUpperCase()
-    : 'SB';
+    : 'AL';
 
   const handleLogout = () => {
     logout();

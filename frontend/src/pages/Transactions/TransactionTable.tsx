@@ -3,7 +3,7 @@
 import { Eye, Download, ArrowUpRight, ArrowDownLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Transaction } from '@/lib/api';
 import { Skeleton } from '@/components/ui/Skeleton';
-import SFBText from '@/components/SFBText';
+import AuroraText from '@/components/AuroraText';
 import Badge from '@/components/ui/Badge';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -68,7 +68,7 @@ export default function TransactionTable({
             {transactions.length === 0 ? (
               <tr>
                 <td colSpan={6} className="py-16 text-center">
-                  <SFBText size="p" text="No transactions found" color="muted" />
+                  <AuroraText size="p" text="No transactions found" color="muted" />
                 </td>
               </tr>
             ) : (
@@ -111,12 +111,12 @@ export default function TransactionTable({
 
                   {/* Date */}
                   <td className="px-5 py-4">
-                    <SFBText size="small" text={txn.date} color="muted" className="whitespace-nowrap" />
+                    <AuroraText size="small" text={txn.date} color="muted" className="whitespace-nowrap" />
                   </td>
 
                   {/* Status */}
                   <td className="px-5 py-4">
-                    <SFBText
+                    <AuroraText
                       size="small"
                       text={txn.status}
                       color={txn.status === 'Successful' ? 'success' : txn.status === 'Failed' ? 'danger' : 'accent'}
@@ -126,7 +126,7 @@ export default function TransactionTable({
 
                   {/* Amount */}
                   <td className="px-5 py-4">
-                    <SFBText
+                    <AuroraText
                       size="small"
                       text={`₦ ${txn.amountFormatted}`}
                       fontFamily="display"
@@ -155,7 +155,7 @@ export default function TransactionTable({
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between px-5 py-4 border-t border-[color:var(--color-border)] bg-[color:var(--color-input-bg)]">
-          <SFBText
+          <AuroraText
             size="small"
             text={`Showing ${(page - 1) * limit + 1}–${Math.min(page * limit, total)} of ${total}`}
             color="muted"

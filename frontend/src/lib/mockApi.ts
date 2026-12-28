@@ -35,7 +35,7 @@ interface StoredUser {
 const mockUsers: StoredUser[] = [
   {
     id: 1,
-    email: 'demo@sourcemfb.com',
+    email: 'demo@auroralabs.com',
     passwordHash: 'password123',
     accountNumber: '2048301957',
   },
@@ -58,7 +58,7 @@ function makeFakeJwt(payload: { sub: number; email: string }): string {
     iat: Math.floor(Date.now() / 1000),
     exp: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60,
   }));
-  const sig = toBase64Url(`sfb-mock-sig-${payload.sub}`);
+  const sig = toBase64Url(`auroralabs-mock-sig-${payload.sub}`);
   return `${header}.${body}.${sig}`;
 }
 

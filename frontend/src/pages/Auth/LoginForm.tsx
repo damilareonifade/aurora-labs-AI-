@@ -2,9 +2,9 @@ import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import SFBInput from '@/components/SFBInput';
-import SFBButton from '@/components/SFBButton';
-import SFBText from '@/components/SFBText';
+import AuroraInput from '@/components/AuroraInput';
+import AuroraButton from '@/components/AuroraButton';
+import AuroraText from '@/components/AuroraText';
 import { apiLogin } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 
@@ -49,15 +49,15 @@ export default function LoginForm() {
       {/* Logo */}
       <div className="flex items-center gap-2.5 mb-8">
         <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white text-sm font-bold font-display">SF</span>
+          <span className="text-white text-sm font-bold font-display">AL</span>
         </div>
         <span className="font-bold text-lg text-[#0D2137] font-display tracking-tight leading-none">
-          Source MicroFinance Bank
+          AuroraLabs
         </span>
       </div>
 
-      <SFBText size="h2" text="Sign in" color='default' className="mb-1 text-center" />
-      <SFBText
+      <AuroraText size="h2" text="Sign in" color='default' className="mb-1 text-center" />
+      <AuroraText
         size="p"
         text="Sign in to continue to your Dashboard"
         color="muted"
@@ -70,12 +70,12 @@ export default function LoginForm() {
           animate={{ opacity: 1, y: 0 }}
           className="w-full mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200"
         >
-          <SFBText size="small" text={error} color="danger" />
+          <AuroraText size="small" text={error} color="danger" />
         </motion.div>
       )}
 
       <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4">
-        <SFBInput
+        <AuroraInput
           label="Email"
           type="email"
           placeholder="you@example.com"
@@ -86,7 +86,7 @@ export default function LoginForm() {
         />
 
         <div className="flex flex-col gap-1.5">
-          <SFBInput
+          <AuroraInput
             label="Password"
             type={showPassword ? 'text' : 'password'}
             placeholder="Enter your password"
@@ -112,7 +112,7 @@ export default function LoginForm() {
           </button>
         </div>
 
-        <SFBButton
+        <AuroraButton
           label="Sign in"
           type="submit"
           variant="primary"
@@ -126,7 +126,7 @@ export default function LoginForm() {
       </form>
 
       <div className="mt-6 flex items-center gap-1">
-        <SFBText size="small" text="New to Source MFB?" color="muted" />
+        <AuroraText size="small" text="New to AuroraLabs?" color="muted" />
         <button
           type="button"
           onClick={() => navigate('/register')}

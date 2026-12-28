@@ -1,9 +1,9 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import SFBText from '@/components/SFBText';
+import AuroraText from '@/components/AuroraText';
 
-type TransferType = 'local-bank' | 'your-wallet' | 'source-mfb-account' | 'bulk-transfer';
+type TransferType = 'local-bank' | 'your-wallet' | 'auroralabs-account' | 'bulk-transfer';
 
 interface TransferSidebarProps {
   active: TransferType;
@@ -13,7 +13,7 @@ interface TransferSidebarProps {
 const items: { key: TransferType; label: string }[] = [
   { key: 'local-bank', label: 'Local Bank' },
   { key: 'your-wallet', label: 'Your Wallet' },
-  { key: 'source-mfb-account', label: 'To Source MFB account' },
+  { key: 'auroralabs-account', label: 'To AuroraLabs account' },
   { key: 'bulk-transfer', label: 'Bulk Transfer' },
 ];
 

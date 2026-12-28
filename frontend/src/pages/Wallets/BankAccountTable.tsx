@@ -2,8 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { Skeleton } from '@/components/ui/Skeleton';
-import SFBText from '@/components/SFBText';
-import SFBButton from '@/components/SFBButton';
+import AuroraText from '@/components/AuroraText';
+import AuroraButton from '@/components/AuroraButton';
 import { mockBankAccounts } from '@/lib/api';
 import { Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -23,8 +23,8 @@ export default function BankAccountTable() {
     <div className="card rounded-2xl overflow-hidden">
       {/* Section header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-[color:var(--color-border)]">
-        <SFBText size="h4" text="Bank Account" fontFamily="display" />
-        <SFBButton
+        <AuroraText size="h4" text="Bank Account" fontFamily="display" />
+        <AuroraButton
           label="New bank account"
           variant="outline"
           size="sm"
@@ -47,7 +47,7 @@ export default function BankAccountTable() {
           {/* Column headers */}
           <div className="grid grid-cols-3 gap-4 px-5 py-3 bg-[color:var(--color-input-bg)] border-b border-[color:var(--color-border)]">
             {['Bank Name', 'Account Name', 'Account Number'].map((h) => (
-              <SFBText key={h} size="label" text={h} color="accent" className="text-xs uppercase tracking-wide" />
+              <AuroraText key={h} size="label" text={h} color="accent" className="text-xs uppercase tracking-wide" />
             ))}
           </div>
 
@@ -59,15 +59,15 @@ export default function BankAccountTable() {
               transition={{ delay: i * 0.08 }}
               className="grid grid-cols-3 gap-4 px-5 py-4 border-b border-[color:var(--color-border)] last:border-0 hover:bg-[color:var(--color-input-bg)] transition-colors"
             >
-              <SFBText size="p" text={acc.bankName} className="font-medium text-sm" />
-              <SFBText size="p" text={acc.accountName} className="font-bold text-sm" />
-              <SFBText size="p" text={acc.accountNumber} color="muted" fontFamily="display" className="text-sm tracking-wide" />
+              <AuroraText size="p" text={acc.bankName} className="font-medium text-sm" />
+              <AuroraText size="p" text={acc.accountName} className="font-bold text-sm" />
+              <AuroraText size="p" text={acc.accountNumber} color="muted" fontFamily="display" className="text-sm tracking-wide" />
             </motion.div>
           ))}
 
           {accounts?.length === 0 && (
             <div className="py-10 text-center">
-              <SFBText size="p" text="No bank accounts linked" color="muted" />
+              <AuroraText size="p" text="No bank accounts linked" color="muted" />
             </div>
           )}
         </>

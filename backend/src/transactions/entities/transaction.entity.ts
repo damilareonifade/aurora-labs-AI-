@@ -33,7 +33,7 @@ export class TransactionEntity {
   @Column({ name: 'counterparty_account', type: 'varchar', length: 10, nullable: true })
   counterpartyAccount: string | null;
 
-  @CreateDateColumn({ name: 'created_at' })
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
   @ManyToOne(() => WalletEntity, (wallet) => wallet.transactions)

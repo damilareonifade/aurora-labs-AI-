@@ -2,9 +2,9 @@ import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import SFBInput from '@/components/SFBInput';
-import SFBButton from '@/components/SFBButton';
-import SFBText from '@/components/SFBText';
+import AuroraInput from '@/components/AuroraInput';
+import AuroraButton from '@/components/AuroraButton';
+import AuroraText from '@/components/AuroraText';
 import { apiRegister } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 
@@ -53,9 +53,9 @@ export default function RegisterForm() {
         '--color-border': '#E2E8F0',
       } as React.CSSProperties}
     >
-      <SFBText
+      <AuroraText
         size="h2"
-        text="Create your Source MFB account"
+        text="Create your AuroraLabs account"
         color="default"
         className="mb-8"
       />
@@ -66,14 +66,14 @@ export default function RegisterForm() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-5 px-4 py-3 rounded-xl bg-red-50 border border-red-200"
         >
-          <SFBText size="small" text={error} color="danger" />
+          <AuroraText size="small" text={error} color="danger" />
         </motion.div>
       )}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {/* Name row */}
 
-        <SFBInput
+        <AuroraInput
           label="Work email"
           type="email"
           placeholder="you@company.com"
@@ -83,7 +83,7 @@ export default function RegisterForm() {
           autoComplete="email"
         />
 
-        <SFBInput
+        <AuroraInput
           label="Choose a password"
           type={showPassword ? 'text' : 'password'}
           placeholder="Min. 6 characters"
@@ -112,14 +112,14 @@ export default function RegisterForm() {
             className="mt-0.5 w-4 h-4 rounded border-[color:var(--color-border)] accent-primary flex-shrink-0 cursor-pointer"
           />
           <span className="text-sm text-[color:var(--color-text-muted)] leading-relaxed">
-            I agree to Source MFB's{' '}
+            I agree to AuroraLabs's{' '}
             <a href="#" className="text-primary font-medium hover:underline">Terms of Use</a>
             {' '}and{' '}
             <a href="#" className="text-primary font-medium hover:underline">Privacy Policy</a>
           </span>
         </label>
 
-        <SFBButton
+        <AuroraButton
           label="Create my account"
           type="submit"
           variant="primary"
@@ -133,7 +133,7 @@ export default function RegisterForm() {
       </form>
 
       <div className="mt-6 flex items-center gap-1">
-        <SFBText size="small" text="Already have an account?" color="muted" />
+        <AuroraText size="small" text="Already have an account?" color="muted" />
         <button
           type="button"
           onClick={() => navigate('/login')}

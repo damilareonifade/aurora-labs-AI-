@@ -1,4 +1,4 @@
-import SFBText from '@/components/SFBText';
+import AuroraText from '@/components/AuroraText';
 
 const features = [
   {
@@ -7,11 +7,11 @@ const features = [
   },
   {
     title: 'Send & receive money',
-    body: 'Transfer funds to any bank account or Source MFB wallet with zero friction.',
+    body: 'Transfer funds to any bank account or AuroraLabs wallet with zero friction.',
   },
   {
     title: 'Trusted by thousands',
-    body: 'Individuals and businesses across Nigeria rely on Source MFB for everyday banking.',
+    body: 'Individuals and businesses across Nigeria rely on AuroraLabs for everyday banking.',
   },
 ];
 
@@ -26,16 +26,16 @@ export default function RegisterSidebar() {
       {/* Logo */}
       <div className="flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-          <span className="text-white text-xs font-bold font-display">SF</span>
+          <span className="text-white text-xs font-bold font-display">AL</span>
         </div>
         <span className="font-bold text-base text-[#0D2137] font-display tracking-tight">
-          Source MicroFinance Bank
+          AuroraLabs
         </span>
       </div>
 
       {/* Tagline */}
       <div className="mt-10 flex-1">
-        <SFBText
+        <AuroraText
           size="h2"
           text="Empowering Africa's microfinance ecosystem"
           color="default"
@@ -45,16 +45,16 @@ export default function RegisterSidebar() {
         <div className="flex flex-col gap-7">
           {features.map((f) => (
             <div key={f.title}>
-              <SFBText size="h5" text={f.title} color="default" className="mb-1" />
-              <SFBText size="p" text={f.body} color="muted" className="text-sm leading-relaxed max-w-xs" />
+              <AuroraText size="h5" text={f.title} color="default" className="mb-1" />
+              <AuroraText size="p" text={f.body} color="muted" className="text-sm leading-relaxed max-w-xs" />
             </div>
           ))}
         </div>
       </div>
 
-      <SFBText
+      <AuroraText
         size="small"
-        text="© 2026 Source MicroFinance Bank. All rights reserved."
+        text="© 2026 AuroraLabs. All rights reserved."
         color="muted"
         className="mt-10"
       />

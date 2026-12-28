@@ -18,10 +18,10 @@ export class UserEntity {
   @Column({ name: 'account_number', type: 'varchar', length: 10, unique: true })
   accountNumber: string;
 
-  @CreateDateColumn({ name: 'created_at' })
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
-  @UpdateDateColumn({ name: 'updated_at' })
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
   updatedAt: Date;
 
   @OneToOne(() => WalletEntity, (wallet) => wallet.user)

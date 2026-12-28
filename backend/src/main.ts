@@ -1,3 +1,4 @@
+import 'dotenv/config'; // first: modules read process.env as they are imported
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';

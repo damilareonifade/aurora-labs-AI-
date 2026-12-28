@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiGetTransactions } from '@/lib/api';
 import { Skeleton } from '@/components/ui/Skeleton';
-import SFBText from '@/components/SFBText';
+import AuroraText from '@/components/AuroraText';
 import Badge from '@/components/ui/Badge';
 import { Eye, Download, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -45,7 +45,7 @@ export default function RecentTransactions() {
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
-        <SFBText size="h3" text="Recent Transactions" fontFamily="display" />
+        <AuroraText size="h3" text="Recent Transactions" fontFamily="display" />
         <button
           onClick={() => navigate('/transactions')}
           className="text-sm font-medium text-primary dark:text-primary-200 hover:underline underline-offset-2 transition-colors"
@@ -58,7 +58,7 @@ export default function RecentTransactions() {
         {/* Table header */}
         <div className="hidden sm:grid grid-cols-[2fr_1fr_1.5fr_1fr_1fr_auto] gap-4 px-5 py-3 border-b border-[color:var(--color-border)] bg-[color:var(--color-input-bg)]">
           {['Description', 'Service', 'Date', 'Status', 'Amount', ''].map((h) => (
-            <SFBText key={h} size="label" text={h} color="muted" className="text-xs uppercase tracking-wide" />
+            <AuroraText key={h} size="label" text={h} color="muted" className="text-xs uppercase tracking-wide" />
           ))}
         </div>
 
@@ -123,10 +123,10 @@ export default function RecentTransactions() {
               </div>
 
               {/* Date */}
-              <SFBText size="small" text={txn.date} color="muted" className="hidden sm:block whitespace-nowrap" />
+              <AuroraText size="small" text={txn.date} color="muted" className="hidden sm:block whitespace-nowrap" />
 
               {/* Status */}
-              <SFBText
+              <AuroraText
                 size="small"
                 text={txn.status}
                 color={txn.status === 'Successful' ? 'success' : txn.status === 'Failed' ? 'danger' : 'accent'}
@@ -134,7 +134,7 @@ export default function RecentTransactions() {
               />
 
               {/* Amount */}
-              <SFBText
+              <AuroraText
                 size="small"
                 text={`₦ ${txn.amountFormatted}`}
                 fontFamily="display"
@@ -155,7 +155,7 @@ export default function RecentTransactions() {
 
           {(!data?.data || data.data.length === 0) && (
             <div className="py-12 flex flex-col items-center gap-2">
-              <SFBText size="p" text="No recent transactions" color="muted" />
+              <AuroraText size="p" text="No recent transactions" color="muted" />
             </div>
           )}
         </div>

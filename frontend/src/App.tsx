@@ -5,6 +5,9 @@ import DashboardPage from '@/pages/Dashboard/DashboardPage';
 import TransactionsPage from '@/pages/Transactions/TransactionsPage';
 import TransferPage from '@/pages/Transfer/TransferPage';
 import WalletsPage from '@/pages/Wallets/WalletsPage';
+import ComplaintsPage from '@/pages/Complaints/ComplaintsPage';
+import SavingsPage from '@/pages/Savings/SavingsPage';
+import LoansPage from '@/pages/Loans/LoansPage';
 import LoginPage from '@/pages/Auth/LoginPage';
 import RegisterPage from '@/pages/Auth/RegisterPage';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
@@ -37,7 +40,10 @@ export default function App() {
                     <Route path="/" element={<DashboardPage />} />
                     <Route path="/wallets" element={<WalletsPage />} />
                     <Route path="/transfer" element={<TransferPage />} />
+                    <Route path="/savings" element={<SavingsPage />} />
+                    <Route path="/loans" element={<LoansPage />} />
                     <Route path="/transactions" element={<TransactionsPage />} />
+                    <Route path="/complaints/:id?" element={<ComplaintsPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </DashboardLayout>
